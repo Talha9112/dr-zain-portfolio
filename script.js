@@ -5,123 +5,172 @@
 (function () {
   'use strict';
 
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ─── THEME ────────────────────────────────
+  const themeToggle = $('#themeToggle');
+  const storedTheme = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeToggle.innerHTML = theme === 'dark'
+      ? '<i class="fa-solid fa-sun"></i>'
+      : '<i class="fa-solid fa-moon"></i>';
+  }
+  applyTheme(storedTheme || (prefersDark ? 'dark' : 'light'));
+
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
+  });
+
   // ─── NAVBAR ───────────────────────────────
-  const navbar    = document.getElementById('navbar');
-  const hamburger = document.getElementById('hamburger');
-  const navLinks  = document.getElementById('navLinks');
+  const navbar   = $('#navbar');
+  const navMenu  = $('#navMenu');
+  const hamburger = $('#hamburger');
+  const navScrim = $('#navScrim');
+  const progress = $('#scrollProgress');
+  const backTop  = $('#backTop');
 
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-    document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
-  }, { passive: true });
-
-  hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-  });
-
-  navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => navLinks.classList.remove('open'));
-  });
-
-  // Active nav link on scroll
-  const sections = [...document.querySelectorAll('section[id]')];
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY + 100;
-    sections.forEach(sec => {
-      const link = navLinks.querySelector(`a[href="#${sec.id}"]`);
-      if (!link) return;
-      link.classList.toggle('active',
-        y >= sec.offsetTop && y < sec.offsetTop + sec.offsetHeight
-      );
-    });
-  }, { passive: true });
-
-
-  // ─── HERO SLIDER ──────────────────────────
-  const bgs   = [...document.querySelectorAll('.hero-bg')];
-  const pager = document.getElementById('heroPager');
-  let current = 0, timer;
-
-  function createDots() {
-    bgs.forEach((_, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'hp-dot' + (i === 0 ? ' active' : '');
-      btn.setAttribute('aria-label', `Slide ${i + 1}`);
-      btn.addEventListener('click', () => { clearInterval(timer); goTo(i); startAuto(); });
-      pager.appendChild(btn);
-    });
+  function setMenu(open) {
+    navMenu.classList.toggle('open', open);
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    navScrim.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
   }
 
+  hamburger.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
+  navScrim.addEventListener('click', () => setMenu(false));
+  $$('a', navMenu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  const sections = $$('section[id]');
+  const navLinks = $$('.nav-links a');
+
+  function onScroll() {
+    const y = window.scrollY;
+    navbar.classList.toggle('scrolled', y > 24);
+    backTop.classList.toggle('show', y > 500);
+
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
+
+    const marker = y + window.innerHeight * 0.3;
+    let activeId = '';
+    sections.forEach(sec => {
+      if (marker >= sec.offsetTop) activeId = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ─── HERO SLIDER ──────────────────────────
+  const slides = $$('.hero-slide');
+  const pager  = $('#heroPager');
+  let current = 0;
+  let timer;
+
   function goTo(idx) {
-    bgs[current].classList.remove('active');
+    slides[current].classList.remove('active');
     pager.children[current].classList.remove('active');
-    current = (idx + bgs.length) % bgs.length;
-    bgs[current].classList.add('active');
+    pager.children[current].setAttribute('aria-selected', 'false');
+    current = (idx + slides.length) % slides.length;
+    slides[current].classList.add('active');
     pager.children[current].classList.add('active');
+    pager.children[current].setAttribute('aria-selected', 'true');
   }
 
   function startAuto() {
+    if (reduceMotion) return;
+    clearInterval(timer);
     timer = setInterval(() => goTo(current + 1), 5500);
   }
 
-  if (bgs.length) {
-    bgs[0].classList.add('active');
-    createDots();
+  if (slides.length) {
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'hp-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Image ${i + 1}`);
+      dot.setAttribute('aria-selected', String(i === 0));
+      dot.addEventListener('click', () => { goTo(i); startAuto(); });
+      pager.appendChild(dot);
+    });
     startAuto();
   }
 
+  // ─── COUNTERS ─────────────────────────────
+  function animateCount(el) {
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    if (reduceMotion) { el.textContent = target + suffix; return; }
+    const duration = 1100;
+    const start = performance.now();
+    (function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  const countObs = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      animateCount(e.target);
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.6 });
+  $$('[data-count]').forEach(el => countObs.observe(el));
 
   // ─── SCROLL REVEAL ────────────────────────
-  // Add .sr class + staggered delay classes to key elements
   const srTargets = [
-    '.about-photo-col', '.about-text-col',
-    '.clinic-text-col', '.clinic-image-col',
-    '.svc-card', '.achieve-card',
-    '.gal-item', '.contact-left', '.contact-right',
-    '.strip-item', '.pillar', '.cred-row'
+    '.hero-copy', '.hero-visual',
+    '.about-media', '.about-text',
+    '.clinic-text', '.clinic-img',
+    '.sec-head', '.svc-card', '.achieve-card',
+    '.gal-item', '.faq-intro', '.faq-item',
+    '.contact-left', '.contact-right',
+    '.pillar'
   ];
 
-  const allSrEls = document.querySelectorAll(srTargets.join(','));
-  allSrEls.forEach((el, i) => {
+  $$(srTargets.join(',')).forEach(el => {
     el.classList.add('sr');
-    // Stagger siblings
-    const parent = el.parentElement;
-    const siblings = [...parent.children].filter(c => c.classList.contains('sr'));
+    const siblings = [...el.parentElement.children].filter(c => c.classList.contains('sr'));
     const idx = siblings.indexOf(el);
-    if (idx >= 0 && idx <= 5) el.classList.add(`sr-d${idx + 1}`);
+    if (idx > 0 && idx <= 5) el.classList.add(`sr-d${idx}`);
   });
 
-  const revealObs = new IntersectionObserver((entries) => {
+  const revealObs = new IntersectionObserver((entries, obs) => {
     entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        revealObs.unobserve(e.target);
-      }
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      obs.unobserve(e.target);
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.sr').forEach(el => revealObs.observe(el));
-
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.sr').forEach(el => revealObs.observe(el));
 
   // ─── LIGHTBOX ─────────────────────────────
-  // Collect all lightbox-able images: gallery + achievements
-  const lbWrap    = document.getElementById('lightbox');
-  const lbImg     = document.getElementById('lbImg');
-  const lbCaption = document.getElementById('lbCaption');
-  const lbClose   = document.getElementById('lbClose');
-  const lbPrev    = document.getElementById('lbPrev');
-  const lbNext    = document.getElementById('lbNext');
-
-  const lbSources = [
-    ...document.querySelectorAll('.gal-item img, .achieve-img img')
-  ];
+  const lbWrap    = $('#lightbox');
+  const lbImg     = $('#lbImg');
+  const lbCaption = $('#lbCaption');
+  const lbSources = $$('.gal-item img, .achieve-img img');
   let lbIndex = 0;
 
   function openLb(idx) {
     lbIndex = (idx + lbSources.length) % lbSources.length;
-    lbImg.src = lbSources[lbIndex].src;
-    lbImg.alt = lbSources[lbIndex].alt;
-    lbCaption.textContent = lbSources[lbIndex].alt;
+    const img = lbSources[lbIndex];
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCaption.textContent = img.alt;
     lbWrap.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -132,19 +181,16 @@
     lbImg.src = '';
   }
 
-  // Attach click to gallery and achievement images
-  document.querySelectorAll('.gal-item, .achieve-card').forEach(el => {
-    el.style.cursor = 'zoom-in';
+  $$('.gal-item, .achieve-card').forEach(el => {
     el.addEventListener('click', () => {
-      const img = el.querySelector('img');
-      const idx = lbSources.indexOf(img);
+      const idx = lbSources.indexOf(el.querySelector('img'));
       if (idx !== -1) openLb(idx);
     });
   });
 
-  lbClose.addEventListener('click', closeLb);
-  lbPrev.addEventListener('click', () => openLb(lbIndex - 1));
-  lbNext.addEventListener('click', () => openLb(lbIndex + 1));
+  $('#lbClose').addEventListener('click', closeLb);
+  $('#lbPrev').addEventListener('click', () => openLb(lbIndex - 1));
+  $('#lbNext').addEventListener('click', () => openLb(lbIndex + 1));
   lbWrap.addEventListener('click', e => { if (e.target === lbWrap) closeLb(); });
   document.addEventListener('keydown', e => {
     if (!lbWrap.classList.contains('open')) return;
@@ -153,37 +199,43 @@
     if (e.key === 'ArrowRight') openLb(lbIndex + 1);
   });
 
+  // ─── FAQ (one open at a time) ─────────────
+  const faqItems = $$('.faq-item');
+  faqItems.forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (!item.open) return;
+      faqItems.forEach(other => { if (other !== item) other.open = false; });
+    });
+  });
 
   // ─── CONTACT FORM ─────────────────────────
-  const form       = document.getElementById('contactForm');
-  const submitBtn  = document.getElementById('submitBtn');
-  const btnText    = document.getElementById('btnText');
-  const btnLoad    = document.getElementById('btnLoad');
-  const formOk     = document.getElementById('formOk');
+  const form      = $('#contactForm');
+  const submitBtn = $('#submitBtn');
+  const btnText   = $('#btnText');
+  const btnLoad   = $('#btnLoad');
+  const formOk    = $('#formOk');
 
-  function validateField(input, condition) {
-    const field = input.closest('.field');
-    if (condition) { field.classList.remove('err'); return true; }
-    field.classList.add('err'); return false;
+  function validate(input, ok) {
+    input.closest('.field').classList.toggle('err', !ok);
+    return ok;
   }
 
   if (form) {
     form.addEventListener('submit', e => {
       e.preventDefault();
-      const name  = document.getElementById('fName');
-      const email = document.getElementById('fEmail');
-      const msg   = document.getElementById('fMsg');
+      const name  = $('#fName');
+      const email = $('#fEmail');
+      const msg   = $('#fMsg');
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
 
-      const ok = [
-        validateField(name,  name.value.trim().length > 0),
-        validateField(email, emailOk),
-        validateField(msg,   msg.value.trim().length > 0)
+      const valid = [
+        validate(name,  name.value.trim().length > 0),
+        validate(email, emailOk),
+        validate(msg,   msg.value.trim().length > 0)
       ].every(Boolean);
 
-      if (!ok) return;
+      if (!valid) return;
 
-      // Simulate send
       submitBtn.disabled = true;
       btnText.hidden = true;
       btnLoad.hidden = false;
@@ -194,20 +246,16 @@
         btnLoad.hidden = true;
         formOk.hidden = false;
         form.reset();
-        setTimeout(() => formOk.hidden = true, 7000);
-      }, 1600);
+        setTimeout(() => { formOk.hidden = true; }, 7000);
+      }, 1400);
     });
 
-    // Clear errors on input
-    form.querySelectorAll('input, textarea').forEach(el =>
+    $$('input, textarea', form).forEach(el =>
       el.addEventListener('input', () => el.closest('.field').classList.remove('err'))
     );
   }
 
-
-  // ─── BACK TO TOP ──────────────────────────
-  document.getElementById('backTop').addEventListener('click', () =>
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  );
+  // ─── FOOTER YEAR ──────────────────────────
+  $('#year').textContent = new Date().getFullYear();
 
 })();

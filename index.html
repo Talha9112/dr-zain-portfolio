@@ -3,287 +3,326 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#062b32" />
   <title>Dr. Syed Zain Ul Abidin — Eye Specialist | Syed Sons Eye Clinic</title>
   <meta name="description" content="Dr. Syed Zain Ul Abidin — Founder & CEO of Syed Sons Eye Clinic. Consultant Eye Physician, Optometrist (OD) & Orthoptist in Islamabad, Pakistan." />
   <meta name="keywords" content="Dr Syed Zain Ul Abidin, Eye Doctor Islamabad, Optometrist, Syed Sons Eye Clinic, Contact Lens, Squint, Low Vision, Paediatric Vision" />
 
-  <!-- Fonts -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dr. Syed Zain Ul Abidin — Eye Specialist | Syed Sons Eye Clinic" />
+  <meta property="og:description" content="Consultant Eye Physician, Optometrist (OD) & Orthoptist in Islamabad. Refraction, contact lens, squint, paediatric vision and low vision care." />
+  <meta property="og:image" content="assets/Professional Image.jpeg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
-
   <link rel="stylesheet" href="style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Syed Sons Eye Clinic",
+    "url": "https://drzainulabidin.com",
+    "telephone": "+92778302929",
+    "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK" },
+    "founder": {
+      "@type": "Person",
+      "name": "Dr. Syed Zain Ul Abidin",
+      "jobTitle": "Consultant Eye Physician, Optometrist (OD) & Orthoptist"
+    }
+  }
+  </script>
 </head>
 <body>
 
+  <a href="#main" class="skip-link">Skip to content</a>
+
   <!-- ───────────── NAVBAR ───────────── -->
   <header id="navbar">
+    <div class="scroll-progress" id="scrollProgress"></div>
     <div class="nav-inner">
-      <a href="#home" class="logo">
-        <span class="logo-clinic">Syed Sons</span>
-        <span class="logo-sep">Eye Clinic</span>
+      <a href="#home" class="logo" aria-label="Syed Sons Eye Clinic — home">
+        <span class="logo-mark" aria-hidden="true">
+          <i class="fa-solid fa-eye"></i>
+        </span>
+        <span class="logo-type">
+          <span class="logo-clinic">Syed Sons</span>
+          <span class="logo-sep">Eye Clinic</span>
+        </span>
       </a>
-      <nav>
-        <ul class="nav-links" id="navLinks">
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary">
+        <ul class="nav-links">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#clinic">Our Clinic</a></li>
+          <li><a href="#clinic">Clinic</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#achievements">Awards</a></li>
           <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#contact" class="nav-appt">Book Appointment</a></li>
+          <li><a href="#faq">FAQ</a></li>
         </ul>
+        <div class="nav-actions">
+          <a href="tel:+92778302929" class="nav-call"><i class="fa-solid fa-phone"></i> +92 778 302929</a>
+          <a href="#contact" class="btn btn-primary btn-sm">Book Appointment</a>
+        </div>
       </nav>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
+
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
+  <div class="nav-scrim" id="navScrim" hidden></div>
+
+  <main id="main">
 
   <!-- ───────────── HERO ───────────── -->
   <section id="home" class="hero">
-    <div class="hero-bg-track" id="heroBgTrack">
-      <div class="hero-bg" style="background-image:url('assets/Professional Image.jpeg'); background-position: center 15%;"></div>
-      <div class="hero-bg" style="background-image:url('assets/Hero Image.jpeg'); background-position: center 20%;"></div>
-      <div class="hero-bg" style="background-image:url('assets/Hero Image scroll 2.jpeg'); background-position: center 20%;"></div>
-    </div>
-    <div class="hero-veil"></div>
+    <div class="hero-aura" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
 
-    <div class="hero-body">
-      <p class="hero-eyebrow">Syed Sons Eye Clinic — Islamabad</p>
-      <h1>
-        Dr. Syed<br>
-        <em>Zain Ul Abidin</em>
-      </h1>
-      <p class="hero-roles">
-        Consultant Eye Physician &nbsp;·&nbsp; Optometrist (OD) &nbsp;·&nbsp; Orthoptist
-      </p>
-      <div class="hero-ctas">
-        <a href="#contact" class="cta-solid">Book Appointment</a>
-        <a href="#about" class="cta-ghost">Learn More</a>
+      <div class="hero-copy">
+        <p class="pill-tag"><span class="dot"></span> Syed Sons Eye Clinic — Islamabad</p>
+        <h1>
+          Clear vision,<br>
+          <em>expertly cared for.</em>
+        </h1>
+        <p class="hero-lead">
+          Dr. Syed Zain Ul Abidin — Consultant Eye Physician, Optometrist (OD) and Orthoptist.
+          Comprehensive, non-surgical eye care for every age, from toddlers to seniors.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Book an Appointment <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="https://wa.me/92778302929" target="_blank" rel="noopener" class="btn btn-ghost">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+
+        <ul class="hero-facts">
+          <li><strong data-count="6" data-suffix="+">6+</strong><span>Specialisations</span></li>
+          <li><strong data-count="5" data-suffix="+">5+</strong><span>Years experience</span></li>
+          <li><strong>IACLE</strong><span>Internationally recognised</span></li>
+        </ul>
       </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <div class="hero-slides" id="heroSlides">
+            <img src="assets/Professional Image.jpeg" alt="Dr. Syed Zain Ul Abidin at Syed Sons Eye Clinic" class="hero-slide active" />
+            <img src="assets/Hero Image.jpeg" alt="Slit lamp examination in progress" class="hero-slide" />
+            <img src="assets/Hero Image scroll 2.jpeg" alt="Detailed eye examination at the clinic" class="hero-slide" />
+          </div>
+          <div class="hero-pager" id="heroPager" role="tablist" aria-label="Hero images"></div>
+        </div>
+
+        <div class="float-card float-card--a">
+          <i class="fa-solid fa-user-doctor"></i>
+          <div>
+            <strong>Dr. Syed Zain Ul Abidin</strong>
+            <span>Founder &amp; CEO</span>
+          </div>
+        </div>
+        <div class="float-card float-card--b">
+          <i class="fa-solid fa-calendar-check"></i>
+          <div>
+            <strong>Mon – Sat</strong>
+            <span>9 AM – 6 PM</span>
+          </div>
+        </div>
+      </div>
+
     </div>
 
-    <div class="hero-pager" id="heroPager"></div>
-
-    <div class="hero-scroll-line">
-      <span class="scroll-label">Scroll</span>
-      <span class="scroll-bar"></span>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Refraction &amp; Vision Correction</span><span>•</span>
+        <span>Contact Lens Fitting</span><span>•</span>
+        <span>Squint &amp; Orthoptics</span><span>•</span>
+        <span>Paediatric Vision</span><span>•</span>
+        <span>Low Vision Rehabilitation</span><span>•</span>
+        <span>Prosthetic Eye</span><span>•</span>
+        <span>Refraction &amp; Vision Correction</span><span>•</span>
+        <span>Contact Lens Fitting</span><span>•</span>
+        <span>Squint &amp; Orthoptics</span><span>•</span>
+        <span>Paediatric Vision</span><span>•</span>
+        <span>Low Vision Rehabilitation</span><span>•</span>
+        <span>Prosthetic Eye</span><span>•</span>
+      </div>
     </div>
   </section>
-
-  <!-- ───────────── INTRO STRIP ───────────── -->
-  <div class="intro-strip">
-    <div class="strip-inner">
-      <div class="strip-item">
-        <strong>6+</strong>
-        <span>Specialisations</span>
-      </div>
-      <div class="strip-divider"></div>
-      <div class="strip-item">
-        <strong>5+</strong>
-        <span>Years Experience</span>
-      </div>
-      <div class="strip-divider"></div>
-      <div class="strip-item">
-        <strong>Islamabad</strong>
-        <span>Syed Sons Eye Clinic</span>
-      </div>
-      <div class="strip-divider"></div>
-      <div class="strip-item">
-        <strong>House Job</strong>
-        <span>FGPC Polyclinic Hospital</span>
-      </div>
-    </div>
-  </div>
 
   <!-- ───────────── ABOUT ───────────── -->
   <section id="about" class="section about-sec">
-    <div class="wrap">
-      <div class="about-layout">
-        <div class="about-photo-col">
-          <div class="photo-frame">
-            <img src="assets/Professional Image.jpeg" alt="Dr. Syed Zain Ul Abidin seated at clinic desk" />
-          </div>
-          <div class="plaque">
-            <span class="plaque-name">Dr. Syed Zain Ul Abidin</span>
-            <span class="plaque-title">Consultant Eye Physician<br>Optometrist (OD) &amp; Orthoptist</span>
-          </div>
+    <div class="wrap about-layout">
+
+      <div class="about-media">
+        <div class="about-photo">
+          <img src="assets/Professional Image.jpeg" alt="Dr. Syed Zain Ul Abidin seated at his clinic desk" />
         </div>
-        <div class="about-text-col">
-          <span class="section-label">Who We Are</span>
-          <h2 class="section-h2">A Passion for<br><em>Clear Vision</em></h2>
-          <p>
-            Dr. Syed Zain Ul Abidin completed his <strong>Doctor of Optometry (OD)</strong> from Abasyn University and served his House Job at <strong>Polyclinic Hospital FGPC</strong> from 2021 to 2026. He is now a full-fledged <strong>Consultant Optometrist &amp; Orthoptist</strong> — and the Founder &amp; CEO of Syed Sons Eye Clinic in Islamabad.
-          </p>
-          <p>
-            With fellowship-level training from Pakistan in Contact Lens, international recognition from IACLE, and clinical rotations at <strong>Al-Shifa Trust Eye Hospital</strong>, Dr. Zain brings a rare depth of expertise across the entire spectrum of non-surgical eye care.
-          </p>
-
-          <div class="creds-list">
-            <div class="cred-row">
-              <div class="cred-dot"></div>
-              <div>
-                <strong>OD — Abasyn University</strong>
-                <p>Doctor of Optometry</p>
-              </div>
-            </div>
-            <div class="cred-row">
-              <div class="cred-dot"></div>
-              <div>
-                <strong>Refractionist — AUIC</strong>
-                <p>Advanced Refraction Certification</p>
-              </div>
-            </div>
-            <div class="cred-row">
-              <div class="cred-dot"></div>
-              <div>
-                <strong>Contact Lens — ICLE &amp; Fellowship Pak</strong>
-                <p>Contact Lens Fitting &amp; Management</p>
-              </div>
-            </div>
-            <div class="cred-row">
-              <div class="cred-dot"></div>
-              <div>
-                <strong>Paediatric Vision — VS</strong>
-                <p>Children's Vision Specialist</p>
-              </div>
-            </div>
-            <div class="cred-row">
-              <div class="cred-dot"></div>
-              <div>
-                <strong>Al-Shifa Trust Eye Hospital</strong>
-                <p>Clinical Participation &amp; Training</p>
-              </div>
-            </div>
-          </div>
-
-          <a href="#contact" class="cta-solid">Get in Touch</a>
+        <div class="about-badge">
+          <span class="ab-num">OD</span>
+          <span class="ab-text">Doctor of Optometry<br>Abasyn University</span>
         </div>
       </div>
+
+      <div class="about-text">
+        <span class="section-label">Who we are</span>
+        <h2 class="section-h2">A passion for <em>clear vision</em></h2>
+        <p>
+          Dr. Syed Zain Ul Abidin completed his <strong>Doctor of Optometry (OD)</strong> from Abasyn University and served his House Job at <strong>Polyclinic Hospital FGPC</strong> from 2021 to 2026. He is now a full-fledged <strong>Consultant Optometrist &amp; Orthoptist</strong> — and the Founder &amp; CEO of Syed Sons Eye Clinic in Islamabad.
+        </p>
+        <p>
+          With fellowship-level training from Pakistan in Contact Lens, international recognition from IACLE, and clinical rotations at <strong>Al-Shifa Trust Eye Hospital</strong>, Dr. Zain brings a rare depth of expertise across the entire spectrum of non-surgical eye care.
+        </p>
+
+        <ol class="timeline">
+          <li>
+            <strong>OD — Abasyn University</strong>
+            <p>Doctor of Optometry</p>
+          </li>
+          <li>
+            <strong>Refractionist — AUIC</strong>
+            <p>Advanced refraction certification</p>
+          </li>
+          <li>
+            <strong>Contact Lens — ICLE &amp; Fellowship Pak</strong>
+            <p>Contact lens fitting &amp; management</p>
+          </li>
+          <li>
+            <strong>Paediatric Vision — VS</strong>
+            <p>Children's vision specialist</p>
+          </li>
+          <li>
+            <strong>Al-Shifa Trust Eye Hospital</strong>
+            <p>Clinical participation &amp; training</p>
+          </li>
+        </ol>
+
+        <a href="#contact" class="btn btn-primary">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
     </div>
   </section>
 
-  <!-- ───────────── CLINIC / BUSINESS ───────────── -->
+  <!-- ───────────── CLINIC ───────────── -->
   <section id="clinic" class="section clinic-sec">
-    <div class="wrap">
-      <div class="clinic-layout">
-        <div class="clinic-text-col">
-          <span class="section-label">Our Business</span>
-          <h2 class="section-h2">Syed Sons<br><em>Eye Clinic</em></h2>
-          <p class="clinic-tagline">
-            Your Trusted Eye Care Partner in Islamabad
-          </p>
-          <p>
-            Founded by Dr. Syed Zain Ul Abidin, <strong>Syed Sons Eye Clinic</strong> is a specialised eye care practice dedicated to delivering world-class, non-surgical eye care for patients of all ages — from toddlers to seniors.
-          </p>
-          <p>
-            Our clinic is equipped with modern ophthalmic instruments including the <strong>Haag-Streit slit lamp</strong>, and our team is trained to handle the full range of vision problems with precision and care.
-          </p>
+    <div class="wrap clinic-layout">
 
-          <div class="clinic-pillars">
-            <div class="pillar">
-              <div class="pillar-num">01</div>
-              <div class="pillar-info">
-                <strong>Expert Eye Exams</strong>
-                <p>Comprehensive refraction, binocular vision &amp; slit-lamp evaluations.</p>
-              </div>
-            </div>
-            <div class="pillar">
-              <div class="pillar-num">02</div>
-              <div class="pillar-info">
-                <strong>Specialist Clinics</strong>
-                <p>Dedicated squint, paediatric, low vision &amp; contact lens clinics.</p>
-              </div>
-            </div>
-            <div class="pillar">
-              <div class="pillar-num">03</div>
-              <div class="pillar-info">
-                <strong>Patient-First Approach</strong>
-                <p>Every patient gets ample time, clear explanations &amp; follow-up support.</p>
-              </div>
+      <div class="clinic-text">
+        <span class="section-label">Our business</span>
+        <h2 class="section-h2">Syed Sons <em>Eye Clinic</em></h2>
+        <p class="lead">Your trusted eye care partner in Islamabad.</p>
+        <p>
+          Founded by Dr. Syed Zain Ul Abidin, <strong>Syed Sons Eye Clinic</strong> is a specialised practice delivering world-class, non-surgical eye care for patients of all ages.
+        </p>
+        <p>
+          The clinic is equipped with modern ophthalmic instruments including the <strong>Haag-Streit slit lamp</strong>, and the team is trained to handle the full range of vision problems with precision and care.
+        </p>
+
+        <div class="pillars">
+          <div class="pillar">
+            <span class="pillar-num">01</span>
+            <div>
+              <strong>Expert eye exams</strong>
+              <p>Comprehensive refraction, binocular vision &amp; slit-lamp evaluations.</p>
             </div>
           </div>
-
-          <div class="clinic-contact-row">
-            <a href="tel:+92778302929" class="clinic-contact-pill">
-              <i class="fa-solid fa-phone"></i> +92 778 302929
-            </a>
-            <a href="https://maps.google.com" target="_blank" class="clinic-contact-pill">
-              <i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan
-            </a>
+          <div class="pillar">
+            <span class="pillar-num">02</span>
+            <div>
+              <strong>Specialist clinics</strong>
+              <p>Dedicated squint, paediatric, low vision &amp; contact lens clinics.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">03</span>
+            <div>
+              <strong>Patient-first approach</strong>
+              <p>Ample time, clear explanations &amp; reliable follow-up support.</p>
+            </div>
           </div>
         </div>
 
-        <div class="clinic-image-col">
-          <div class="clinic-img-grid clinic-img-grid--two">
-            <div class="clinic-img-main">
-              <img src="assets/Hero Image.jpeg" alt="Dr. Zain performing slit lamp examination" />
-            </div>
-            <div class="clinic-img-main">
-              <img src="assets/Hero Image scroll 2.jpeg" alt="Eye examination at Syed Sons Eye Clinic" />
-            </div>
-          </div>
+        <div class="chip-row">
+          <a href="tel:+92778302929" class="chip"><i class="fa-solid fa-phone"></i> +92 778 302929</a>
+          <a href="https://maps.google.com/?q=Islamabad,Pakistan" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan</a>
         </div>
       </div>
+
+      <div class="clinic-media">
+        <div class="clinic-img tall">
+          <img src="assets/Hero Image.jpeg" alt="Dr. Zain performing a slit lamp examination" />
+        </div>
+        <div class="clinic-img">
+          <img src="assets/Hero Image scroll 2.jpeg" alt="Eye examination at Syed Sons Eye Clinic" />
+        </div>
+        <div class="clinic-img">
+          <img src="assets/WhatsApp Image 2026-08-05 at 2.22.38 PM.jpeg" alt="Inside Syed Sons Eye Clinic" />
+        </div>
+      </div>
+
     </div>
   </section>
 
   <!-- ───────────── SERVICES ───────────── -->
   <section id="services" class="section services-sec">
     <div class="wrap">
-      <div class="sec-head center">
-        <span class="section-label">What We Treat</span>
-        <h2 class="section-h2">Our Specialisations</h2>
+      <div class="sec-head">
+        <span class="section-label">What we treat</span>
+        <h2 class="section-h2">Our specialisations</h2>
         <p class="sec-desc">Six areas of expert eye care — all under one roof, by a single trusted specialist.</p>
       </div>
-      <div class="services-grid">
 
-        <div class="svc-card">
-          <div class="svc-num">01</div>
+      <div class="services-grid">
+        <article class="svc-card">
+          <span class="svc-icon"><i class="fa-solid fa-glasses"></i></span>
           <h3>Refraction &amp; Vision Correction</h3>
           <p>Precise measurement and correction of myopia, hyperopia, astigmatism and presbyopia — certified by AUIC.</p>
-          <div class="svc-line"></div>
-        </div>
+          <span class="svc-num">01</span>
+        </article>
 
-        <div class="svc-card">
-          <div class="svc-num">02</div>
+        <article class="svc-card">
+          <span class="svc-icon"><i class="fa-solid fa-low-vision"></i></span>
           <h3>Low Vision Rehabilitation</h3>
           <p>Optical aids and strategies to maximise remaining vision for patients with significant visual impairment.</p>
-          <div class="svc-line"></div>
-        </div>
+          <span class="svc-num">02</span>
+        </article>
 
-        <div class="svc-card">
-          <div class="svc-num">03</div>
+        <article class="svc-card">
+          <span class="svc-icon"><i class="fa-solid fa-eye-low-vision"></i></span>
           <h3>Squint &amp; Orthoptics</h3>
           <p>Diagnosis and management of strabismus and binocular vision disorders through targeted orthoptic therapy.</p>
-          <div class="svc-line"></div>
-        </div>
+          <span class="svc-num">03</span>
+        </article>
 
-        <div class="svc-card">
-          <div class="svc-num">04</div>
+        <article class="svc-card">
+          <span class="svc-icon"><i class="fa-solid fa-circle-dot"></i></span>
           <h3>Contact Lens Fitting</h3>
           <p>Fellowship-certified specialist in soft, rigid gas-permeable and therapeutic contact lens fitting.</p>
-          <div class="svc-line"></div>
-        </div>
+          <span class="svc-num">04</span>
+        </article>
 
-        <div class="svc-card">
-          <div class="svc-num">05</div>
+        <article class="svc-card">
+          <span class="svc-icon"><i class="fa-solid fa-child-reaching"></i></span>
           <h3>Paediatric Vision</h3>
           <p>Children's eye examinations certified by Vision Source — early detection of amblyopia and refractive errors.</p>
-          <div class="svc-line"></div>
-        </div>
+          <span class="svc-num">05</span>
+        </article>
 
-        <div class="svc-card">
-          <div class="svc-num">06</div>
+        <article class="svc-card">
+          <span class="svc-icon"><i class="fa-solid fa-eye"></i></span>
           <h3>Prosthetic Eye</h3>
           <p>As Assistant Prosthetic Eye Surgeon — expert fitting of ocular prostheses for rehabilitation and confidence.</p>
-          <div class="svc-line"></div>
-        </div>
-
+          <span class="svc-num">06</span>
+        </article>
       </div>
     </div>
   </section>
@@ -291,81 +330,78 @@
   <!-- ───────────── ACHIEVEMENTS ───────────── -->
   <section id="achievements" class="section achieve-sec">
     <div class="wrap">
-      <div class="sec-head center">
+      <div class="sec-head">
         <span class="section-label">Recognition</span>
-        <h2 class="section-h2">Certifications &amp; Awards</h2>
+        <h2 class="section-h2">Certifications &amp; awards</h2>
         <p class="sec-desc">A record of continuous learning and professional recognition across Pakistan and internationally.</p>
       </div>
 
       <div class="achieve-grid">
-
-        <!-- IACLE — featured -->
-        <div class="achieve-card achieve-featured">
+        <article class="achieve-card featured">
           <div class="achieve-img">
-            <img src="assets/IACLE Meeting Attendance Award.jpeg" alt="IACLE Meeting Attendance Award — Dr. Syed Zain Ul Abidin" />
+            <img src="assets/IACLE Meeting Attendance Award.jpeg" alt="IACLE Meeting Attendance Award — Dr. Syed Zain Ul Abidin" loading="lazy" />
           </div>
           <div class="achieve-body">
-            <span class="achieve-tag">International</span>
+            <span class="tag">International</span>
             <h4>IACLE Meeting Attendance Award</h4>
-            <p>10th IACLE Virtual Conference — "Education: Innovations, Best Practices and Success Stories" — 22 November 2025</p>
+            <p>10th IACLE Virtual Conference — “Education: Innovations, Best Practices and Success Stories” — 22 November 2025</p>
           </div>
-        </div>
+        </article>
 
-        <div class="achieve-card">
+        <article class="achieve-card">
           <div class="achieve-img">
-            <img src="assets/Certificate of Appreciation from Abasyn University.jpeg" alt="Certificate of Appreciation — Abasyn University" />
+            <img src="assets/Certificate of Appreciation from Abasyn University.jpeg" alt="Certificate of Appreciation — Abasyn University" loading="lazy" />
           </div>
           <div class="achieve-body">
-            <span class="achieve-tag">University</span>
+            <span class="tag">University</span>
             <h4>Certificate of Appreciation</h4>
             <p>Abasyn University</p>
           </div>
-        </div>
+        </article>
 
-        <div class="achieve-card">
+        <article class="achieve-card">
           <div class="achieve-img">
-            <img src="assets/Certificate of Partition for Joining Abasyn University.jpeg" alt="Faculty Participation Certificate — Abasyn University" />
+            <img src="assets/Certificate of Partition for Joining Abasyn University.jpeg" alt="Faculty Participation Certificate — Abasyn University" loading="lazy" />
           </div>
           <div class="achieve-body">
-            <span class="achieve-tag">University</span>
+            <span class="tag">University</span>
             <h4>Faculty Participation Certificate</h4>
             <p>Abasyn University</p>
           </div>
-        </div>
+        </article>
 
-        <div class="achieve-card">
+        <article class="achieve-card">
           <div class="achieve-img">
-            <img src="assets/Certificate of Partition for Joining Al-Shifa Trust Eye Hospital.jpeg" alt="Clinical Certificate — Al-Shifa Trust Eye Hospital" />
+            <img src="assets/Certificate of Partition for Joining Al-Shifa Trust Eye Hospital.jpeg" alt="Clinical Certificate — Al-Shifa Trust Eye Hospital" loading="lazy" />
           </div>
           <div class="achieve-body">
-            <span class="achieve-tag">Hospital</span>
+            <span class="tag">Hospital</span>
             <h4>Clinical Participation Certificate</h4>
             <p>Al-Shifa Trust Eye Hospital</p>
           </div>
-        </div>
+        </article>
 
-        <div class="achieve-card">
+        <article class="achieve-card">
           <div class="achieve-img">
-            <img src="assets/Graduation Image.jpeg" alt="Dr. Zain Graduation — Doctor of Optometry" />
+            <img src="assets/Graduation Image.jpeg" alt="Dr. Zain graduation — Doctor of Optometry" loading="lazy" />
           </div>
           <div class="achieve-body">
-            <span class="achieve-tag">Degree</span>
+            <span class="tag">Degree</span>
             <h4>Doctor of Optometry (OD)</h4>
             <p>Graduation — Abasyn University</p>
           </div>
-        </div>
+        </article>
 
-        <div class="achieve-card">
+        <article class="achieve-card">
           <div class="achieve-img">
-            <img src="assets/WhatsApp Image 2026-08-05 at 2.32.49 PM.jpeg" alt="Dr. Zain at IACLE Conference 2024" />
+            <img src="assets/WhatsApp Image 2026-08-05 at 2.32.49 PM.jpeg" alt="Dr. Zain at IACLE Conference 2024" loading="lazy" />
           </div>
           <div class="achieve-body">
-            <span class="achieve-tag">Conference</span>
+            <span class="tag">Conference</span>
             <h4>IACLE Conference 2024</h4>
             <p>I Love Opti — International Optometry Conference</p>
           </div>
-        </div>
-
+        </article>
       </div>
     </div>
   </section>
@@ -373,177 +409,212 @@
   <!-- ───────────── GALLERY ───────────── -->
   <section id="gallery" class="section gallery-sec">
     <div class="wrap">
-      <div class="sec-head center">
-        <span class="section-label">In Practice</span>
-        <h2 class="section-h2">Clinical Gallery</h2>
+      <div class="sec-head">
+        <span class="section-label">In practice</span>
+        <h2 class="section-h2">Clinical gallery</h2>
         <p class="sec-desc">Moments from the clinic — examinations, events, and milestones.</p>
       </div>
 
       <div class="gallery-mosaic">
-        <div class="gal-item gal-tall">
-          <img src="assets/Professional Image.jpeg" alt="Dr. Zain seated at clinic — professional portrait" />
-          <div class="gal-hover">
-            <span>Professional Portrait</span>
-          </div>
-        </div>
-        <div class="gal-item">
-          <img src="assets/Hero Image.jpeg" alt="Slit lamp examination at Syed Sons Eye Clinic" />
-          <div class="gal-hover">
-            <span>Slit Lamp Examination</span>
-          </div>
-        </div>
-        <div class="gal-item">
-          <img src="assets/Hero Image scroll 2.jpeg" alt="Eye examination — ophthalmoscopy" />
-          <div class="gal-hover">
-            <span>Clinical Examination</span>
-          </div>
-        </div>
-        <div class="gal-item">
-          <img src="assets/WhatsApp Image 2026-08-05 at 2.32.49 PM.jpeg" alt="Dr. Zain at IACLE Conference" />
-          <div class="gal-hover">
-            <span>IACLE Conference 2024</span>
-          </div>
-        </div>
+        <figure class="gal-item gal-tall">
+          <img src="assets/Professional Image.jpeg" alt="Dr. Zain seated at clinic — professional portrait" loading="lazy" />
+          <figcaption>Professional portrait</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <img src="assets/Hero Image.jpeg" alt="Slit lamp examination at Syed Sons Eye Clinic" loading="lazy" />
+          <figcaption>Slit lamp examination</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <img src="assets/Hero Image scroll 2.jpeg" alt="Eye examination — ophthalmoscopy" loading="lazy" />
+          <figcaption>Clinical examination</figcaption>
+        </figure>
+        <figure class="gal-item gal-wide">
+          <img src="assets/WhatsApp Image 2026-08-05 at 2.32.49 PM.jpeg" alt="Dr. Zain at IACLE Conference" loading="lazy" />
+          <figcaption>IACLE Conference 2024</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
+  <!-- ───────────── FAQ ───────────── -->
+  <section id="faq" class="section faq-sec">
+    <div class="wrap faq-layout">
+      <div class="faq-intro">
+        <span class="section-label">Good to know</span>
+        <h2 class="section-h2">Frequently asked <em>questions</em></h2>
+        <p>Can't find what you're looking for? Call or WhatsApp the clinic and the team will help.</p>
+        <a href="https://wa.me/92778302929" target="_blank" rel="noopener" class="btn btn-ghost dark">
+          <i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp
+        </a>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <details class="faq-item">
+          <summary>How do I book an appointment?</summary>
+          <p>Use the appointment form below, call <a href="tel:+92778302929">+92 778 302929</a>, or send a WhatsApp message. The team confirms your slot and shares directions to the clinic.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What are the clinic timings?</summary>
+          <p>Monday to Saturday, 9 AM to 6 PM. Sundays are available by prior appointment only.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you see children?</summary>
+          <p>Yes. Paediatric vision is one of the clinic's specialist areas, covering children's eye examinations and early detection of amblyopia and refractive errors.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you fit contact lenses?</summary>
+          <p>Yes — soft, rigid gas-permeable and therapeutic lenses, fitted by a fellowship-certified contact lens specialist.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is surgery performed at the clinic?</summary>
+          <p>Syed Sons Eye Clinic focuses on comprehensive non-surgical eye care. Where surgery is indicated, you'll be advised and referred appropriately.</p>
+        </details>
       </div>
     </div>
   </section>
 
   <!-- ───────────── CONTACT ───────────── -->
   <section id="contact" class="section contact-sec">
-    <div class="wrap">
-      <div class="contact-layout">
+    <div class="wrap contact-layout">
 
-        <div class="contact-left">
-          <span class="section-label">Get in Touch</span>
-          <h2 class="section-h2">Book an<br><em>Appointment</em></h2>
-          <p>Ready to take the first step towards better vision? Fill in the form and Dr. Zain's team will get back to you promptly.</p>
+      <div class="contact-left">
+        <span class="section-label">Get in touch</span>
+        <h2 class="section-h2">Book an <em>appointment</em></h2>
+        <p>Ready to take the first step towards better vision? Fill in the form and Dr. Zain's team will get back to you promptly.</p>
 
-          <div class="contact-info-list">
-            <div class="ci-item">
-              <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
-              <div>
-                <strong>Clinic</strong>
-                <p>Syed Sons Eye Clinic, Islamabad, Pakistan</p>
-              </div>
-            </div>
-            <div class="ci-item">
-              <div class="ci-icon"><i class="fa-solid fa-phone"></i></div>
-              <div>
-                <strong>Phone &amp; WhatsApp</strong>
-                <p><a href="tel:+92778302929">+92 778 302929</a></p>
-              </div>
-            </div>
-            <div class="ci-item">
-              <div class="ci-icon"><i class="fa-solid fa-clock"></i></div>
-              <div>
-                <strong>Hours</strong>
-                <p>Mon – Sat: 9 AM – 6 PM<br>Sun: By Appointment</p>
-              </div>
+        <div class="contact-info">
+          <div class="ci-item">
+            <span class="ci-icon"><i class="fa-solid fa-location-dot"></i></span>
+            <div>
+              <strong>Clinic</strong>
+              <p>Syed Sons Eye Clinic, Islamabad, Pakistan</p>
             </div>
           </div>
-
-          <div class="social-row">
-            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://wa.me/92778302929" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <div class="ci-item">
+            <span class="ci-icon"><i class="fa-solid fa-phone"></i></span>
+            <div>
+              <strong>Phone &amp; WhatsApp</strong>
+              <p><a href="tel:+92778302929">+92 778 302929</a></p>
+            </div>
+          </div>
+          <div class="ci-item">
+            <span class="ci-icon"><i class="fa-solid fa-clock"></i></span>
+            <div>
+              <strong>Hours</strong>
+              <p>Mon – Sat: 9 AM – 6 PM<br>Sun: by appointment</p>
+            </div>
           </div>
         </div>
 
-        <div class="contact-right">
-          <form id="contactForm" class="contact-form" novalidate>
-            <div class="field-row">
-              <div class="field">
-                <label for="fName">Full Name</label>
-                <input type="text" id="fName" placeholder="Your full name" required />
-                <span class="field-err">Required</span>
-              </div>
-              <div class="field">
-                <label for="fEmail">Email</label>
-                <input type="email" id="fEmail" placeholder="you@example.com" required />
-                <span class="field-err">Valid email required</span>
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="fPhone">Phone</label>
-                <input type="tel" id="fPhone" placeholder="+92 3XX XXXXXXX" />
-              </div>
-              <div class="field">
-                <label for="fService">Service</label>
-                <select id="fService">
-                  <option value="">Select a service…</option>
-                  <option>Refraction &amp; Vision Correction</option>
-                  <option>Low Vision Rehabilitation</option>
-                  <option>Squint &amp; Orthoptics</option>
-                  <option>Contact Lens Fitting</option>
-                  <option>Paediatric Vision</option>
-                  <option>Prosthetic Eye</option>
-                  <option>General Consultation</option>
-                </select>
-              </div>
-            </div>
-            <div class="field full">
-              <label for="fMsg">Message</label>
-              <textarea id="fMsg" rows="5" placeholder="Describe your concern or question…" required></textarea>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/92778302929" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="fName">Full name</label>
+              <input type="text" id="fName" name="name" placeholder="Your full name" required />
               <span class="field-err">Required</span>
             </div>
-            <button type="submit" class="cta-solid form-submit" id="submitBtn">
-              <span id="btnText">Send Message</span>
+            <div class="field">
+              <label for="fEmail">Email</label>
+              <input type="email" id="fEmail" name="email" placeholder="you@example.com" required />
+              <span class="field-err">Valid email required</span>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fPhone">Phone</label>
+              <input type="tel" id="fPhone" name="phone" placeholder="+92 3XX XXXXXXX" />
+            </div>
+            <div class="field">
+              <label for="fService">Service</label>
+              <select id="fService" name="service">
+                <option value="">Select a service…</option>
+                <option>Refraction &amp; Vision Correction</option>
+                <option>Low Vision Rehabilitation</option>
+                <option>Squint &amp; Orthoptics</option>
+                <option>Contact Lens Fitting</option>
+                <option>Paediatric Vision</option>
+                <option>Prosthetic Eye</option>
+                <option>General Consultation</option>
+              </select>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="fMsg">Message</label>
+            <textarea id="fMsg" name="message" rows="5" placeholder="Describe your concern or question…" required></textarea>
+            <span class="field-err">Required</span>
+          </div>
+
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary form-submit" id="submitBtn">
+              <span id="btnText">Send message</span>
               <span id="btnLoad" hidden>Sending…</span>
             </button>
-            <div class="form-ok" id="formOk" hidden>
-              <i class="fa-solid fa-circle-check"></i>
-              Message sent! We'll be in touch shortly.
-            </div>
-          </form>
-        </div>
+            <a href="https://wa.me/92778302929" target="_blank" rel="noopener" class="btn btn-ghost dark">
+              <i class="fa-brands fa-whatsapp"></i> Message instead
+            </a>
+          </div>
 
+          <div class="form-ok" id="formOk" hidden>
+            <i class="fa-solid fa-circle-check"></i>
+            Message sent! We'll be in touch shortly.
+          </div>
+        </form>
       </div>
+
     </div>
   </section>
+
+  </main>
 
   <!-- ───────────── FOOTER ───────────── -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
         <div class="fg-brand">
-          <div class="footer-logo">
-            <span>Syed Sons</span> Eye Clinic
-          </div>
+          <div class="footer-logo"><span>Syed Sons</span> Eye Clinic</div>
           <p>Founded &amp; led by Dr. Syed Zain Ul Abidin — Islamabad's trusted specialist for comprehensive non-surgical eye care.</p>
-        </div>
-        <div class="fg-links">
-          <h5>Navigate</h5>
-          <a href="#home">Home</a>
-          <a href="#about">About Dr. Zain</a>
-          <a href="#clinic">Our Clinic</a>
-          <a href="#services">Services</a>
-          <a href="#achievements">Achievements</a>
-          <a href="#contact">Book Appointment</a>
-        </div>
-        <div class="fg-services">
-          <h5>Services</h5>
-          <a href="#services">Refraction</a>
-          <a href="#services">Low Vision</a>
-          <a href="#services">Squint Therapy</a>
-          <a href="#services">Contact Lens</a>
-          <a href="#services">Paediatric Vision</a>
-          <a href="#services">Prosthetic Eye</a>
-        </div>
-        <div class="fg-contact">
-          <h5>Contact</h5>
-          <p><i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan</p>
-          <p><i class="fa-solid fa-phone"></i> <a href="tel:+92778302929">+92 778 302929</a></p>
           <div class="footer-social">
             <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
             <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             <a href="https://wa.me/92778302929" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
           </div>
         </div>
+        <div class="fg-links">
+          <h5>Navigate</h5>
+          <a href="#home">Home</a>
+          <a href="#about">About Dr. Zain</a>
+          <a href="#clinic">Our clinic</a>
+          <a href="#services">Services</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="fg-links">
+          <h5>Services</h5>
+          <a href="#services">Refraction</a>
+          <a href="#services">Low vision</a>
+          <a href="#services">Squint therapy</a>
+          <a href="#services">Contact lens</a>
+          <a href="#services">Paediatric vision</a>
+          <a href="#services">Prosthetic eye</a>
+        </div>
+        <div class="fg-contact">
+          <h5>Contact</h5>
+          <p><i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan</p>
+          <p><i class="fa-solid fa-phone"></i> <a href="tel:+92778302929">+92 778 302929</a></p>
+          <p><i class="fa-solid fa-clock"></i> Mon – Sat: 9 AM – 6 PM</p>
+          <a href="#contact" class="btn btn-primary btn-sm">Book appointment</a>
+        </div>
       </div>
       <div class="footer-bar">
-        <p>&copy; 2026 Syed Sons Eye Clinic. All rights reserved.</p>
+        <p>&copy; <span id="year">2026</span> Syed Sons Eye Clinic. All rights reserved.</p>
         <p>Dr. Syed Zain Ul Abidin — Founder &amp; CEO</p>
       </div>
     </div>
@@ -555,21 +626,26 @@
     <button class="lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
     <div class="lb-stage">
       <img id="lbImg" src="" alt="" />
+      <p id="lbCaption" class="lb-caption"></p>
     </div>
     <button class="lb-next" id="lbNext" aria-label="Next">&#8250;</button>
-    <p id="lbCaption" class="lb-caption"></p>
   </div>
 
-  <button id="backTop" class="back-top" aria-label="Back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
+  <!-- Floating actions -->
+  <div class="float-actions">
+    <a href="https://wa.me/92778302929" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <button id="backTop" class="back-top" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+  </div>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/92778302929" target="_blank" rel="noopener noreferrer"
-     class="wa-float" aria-label="Chat on WhatsApp">
-    <i class="fa-brands fa-whatsapp"></i>
-    <span class="wa-tooltip">Chat on WhatsApp</span>
-  </a>
+  <!-- Mobile sticky booking bar -->
+  <div class="mobile-bar">
+    <a href="tel:+92778302929" class="mb-call"><i class="fa-solid fa-phone"></i> Call</a>
+    <a href="#contact" class="mb-book">Book appointment</a>
+  </div>
 
   <script src="script.js"></script>
 </body>
